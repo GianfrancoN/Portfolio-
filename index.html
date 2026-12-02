@@ -3,372 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f3ed">
+  <meta name="theme-color" content="#17451f">
   <meta name="description" content="Portafolio personal de Tu Nombre: proyectos, experiencia y formas de contacto.">
   <title>Tu Nombre — Portafolio</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #f5f3ed;
-      --ink: #20231f;
-      --muted: #656a62;
-      --line: #deded5;
-      --green: #c9ef6a;
-      --green-dark: #4a6124;
-      --white: #fffefa;
-      --serif: Georgia, "Times New Roman", serif;
-      --sans: "Segoe UI", Arial, sans-serif;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; }
-    a:focus-visible { outline: 3px solid var(--green-dark); outline-offset: 4px; }
-    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
-    .topbar {
-      min-height: 82px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--line);
-    }
-    .brand {
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 750;
-      letter-spacing: -.04em;
-    }
-    .brand-mark { color: var(--green-dark); }
-    .nav { display: flex; align-items: center; gap: 34px; }
-    .nav a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 13px;
-      transition: color .2s ease;
-    }
-    .nav a:hover { color: var(--ink); }
-    .nav .nav-contact {
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 11px 17px;
-    }
-    .nav .nav-contact:hover { background: var(--green); border-color: var(--green); }
-
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr);
-      align-items: center;
-      gap: 72px;
-      padding: 94px 0 100px;
-    }
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 25px;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-    }
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #79a834;
-      box-shadow: 0 0 0 4px #79a83420;
-    }
-    h1 {
-      max-width: 720px;
-      margin: 0;
-      font-size: clamp(54px, 7.5vw, 92px);
-      font-weight: 650;
-      letter-spacing: -.085em;
-      line-height: .98;
-    }
-    h1 em {
-      color: var(--green-dark);
-      font-family: var(--serif);
-      font-weight: 400;
-      letter-spacing: -.08em;
-    }
-    .hero-copy {
-      max-width: 475px;
-      margin: 28px 0 0;
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 1.75;
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 31px; }
-    .button {
-      display: inline-flex;
-      min-height: 48px;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 0 19px;
-      border: 1px solid var(--ink);
-      border-radius: 999px;
-      background: var(--ink);
-      color: var(--white);
-      font-size: 13px;
-      font-weight: 650;
-      text-decoration: none;
-      transition: transform .2s ease, background .2s ease;
-    }
-    .button:hover { transform: translateY(-2px); background: #383d35; }
-    .button.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
-    .button.secondary:hover { background: var(--white); }
-    .arrow { font-size: 17px; line-height: 1; }
-
-    .portrait-wrap { position: relative; width: min(100%, 340px); justify-self: end; }
-    .portrait {
-      display: grid;
-      min-height: 390px;
-      place-items: center;
-      overflow: hidden;
-      border-radius: 170px 170px 18px 18px;
-      background:
-        radial-gradient(ellipse at 50% 34%, #e8c99e 0 13%, transparent 13.5%),
-        radial-gradient(ellipse at 50% 73%, #28352c 0 32%, transparent 32.5%),
-        linear-gradient(145deg, #dce8c7, #b9c9a1 55%, #8fa17c);
-      color: #fffefa;
-      font-family: var(--serif);
-      font-size: 52px;
-      letter-spacing: -.08em;
-    }
-    .portrait-caption {
-      position: absolute;
-      right: -17px;
-      bottom: 26px;
-      display: grid;
-      width: 100px;
-      height: 100px;
-      place-content: center;
-      border: 7px solid var(--paper);
-      border-radius: 50%;
-      background: var(--green);
-      color: var(--ink);
-      text-align: center;
-      transform: rotate(9deg);
-    }
-    .portrait-caption span:first-child { font-size: 11px; font-weight: 700; }
-    .portrait-caption span:last-child { margin-top: 3px; font-size: 21px; }
-
-    .section { border-top: 1px solid var(--line); padding: 87px 0; }
-    .section-heading {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 37px;
-    }
-    .section-label {
-      margin: 0;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-    h2 {
-      margin: 9px 0 0;
-      font-size: clamp(34px, 5vw, 53px);
-      font-weight: 600;
-      letter-spacing: -.065em;
-      line-height: 1.08;
-    }
-    .section-note { max-width: 315px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; }
-    .about-intro {
-      max-width: 490px;
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(24px, 3vw, 34px);
-      line-height: 1.35;
-      letter-spacing: -.03em;
-    }
-    .about-details { color: var(--muted); font-size: 15px; line-height: 1.8; }
-    .about-details p { margin: 0 0 16px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 21px; }
-    .tag {
-      padding: 9px 12px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: #4f554d;
-      font-size: 12px;
-    }
-
-    .projects { background: var(--white); }
-    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .project-card {
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: var(--paper);
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-    .project-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px #20231f12; }
-    .project-art {
-      display: grid;
-      min-height: 205px;
-      place-items: center;
-      overflow: hidden;
-      background: #dce6cf;
-    }
-    .project-card:nth-child(2) .project-art { background: #e8dfd1; }
-    .project-card:nth-child(3) .project-art { background: #d6e0e3; }
-    .art-window {
-      width: 68%;
-      min-height: 125px;
-      padding: 16px;
-      border: 1px solid #20231f1c;
-      border-radius: 8px;
-      background: #fffefa;
-      box-shadow: 0 12px 28px #20231f13;
-      transform: rotate(-3deg);
-    }
-    .project-card:nth-child(2) .art-window { transform: rotate(3deg); }
-    .art-line { width: 38%; height: 6px; margin-bottom: 12px; border-radius: 4px; background: #aecb7e; }
-    .art-blocks { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-    .art-blocks span { height: 58px; border-radius: 4px; background: #edf0e7; }
-    .project-card:nth-child(2) .art-line { background: #dda681; }
-    .project-card:nth-child(2) .art-blocks span { background: #f0e9df; }
-    .project-card:nth-child(3) .art-line { background: #8eabb3; }
-    .project-card:nth-child(3) .art-blocks span { background: #e8eff0; }
-    .project-info { padding: 21px; }
-    .project-meta { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 11px; }
-    .project-info h3 { margin: 13px 0 8px; font-size: 20px; letter-spacing: -.04em; }
-    .project-info p { min-height: 44px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
-    .project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 19px;
-      font-size: 12px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .project-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-
-    .contact {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: end;
-      gap: 30px;
-      padding: 91px 0;
-    }
-    .contact h2 { max-width: 650px; }
-    .contact-copy { max-width: 440px; margin: 18px 0 0; color: var(--muted); line-height: 1.7; }
-    .contact-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 15px; }
-    .social-link { color: var(--muted); font-size: 13px; text-decoration: none; }
-    .social-link:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-    footer {
-      display: flex;
-      min-height: 78px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    @media (max-width: 760px) {
-      .wrap { width: min(100% - 36px, 560px); }
-      .topbar { min-height: 70px; }
-      .nav { gap: 16px; }
-      .nav a { font-size: 12px; }
-      .nav .nav-contact { padding: 9px 12px; }
-      .hero { grid-template-columns: 1fr; gap: 43px; padding: 72px 0 75px; }
-      .portrait-wrap { width: min(100%, 320px); justify-self: center; }
-      .portrait { min-height: 340px; }
-      .section { padding: 68px 0; }
-      .section-heading { align-items: flex-start; flex-direction: column; gap: 15px; }
-      .about-grid { grid-template-columns: 1fr; gap: 24px; }
-      .project-grid { grid-template-columns: 1fr 1fr; }
-      .project-card:last-child { grid-column: 1 / -1; }
-      .project-card:last-child .project-art { min-height: 180px; }
-      .contact { grid-template-columns: 1fr; align-items: start; padding: 70px 0; }
-      .contact-actions { flex-direction: row; flex-wrap: wrap; align-items: center; }
-    }
-    @media (max-width: 480px) {
-      .wrap { width: calc(100% - 32px); }
-      .nav { gap: 12px; }
-      .nav a { font-size: 11px; }
-      .nav a:nth-child(2) { display: none; }
-      h1 { font-size: clamp(51px, 15vw, 70px); }
-      .project-grid { grid-template-columns: 1fr; }
-      .project-card:last-child { grid-column: auto; }
-      .project-art, .project-card:last-child .project-art { min-height: 195px; }
-      footer { align-items: flex-start; flex-direction: column; justify-content: center; padding: 19px 0; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="wrap topbar">
-    <a class="brand" href="#inicio" aria-label="Tu Nombre, inicio">TN<span class="brand-mark">.</span></a>
+  <div class="portfolio-window">
+    <header class="window-header">
+      <a class="brand" href="#inicio" aria-label="Tu Nombre, inicio">
+        <span class="brand-icon" aria-hidden="true">TN</span>
+        <span class="brand-copy"><strong>Tu Nombre</strong><small>Portafolio personal · 2026</small></span>
+      </a>
+      <span class="window-status"><span class="status-dot" aria-hidden="true"></span> Disponible para proyectos</span>
+    </header>
+
     <nav class="nav" aria-label="Navegación principal">
       <a href="#sobre-mi">Sobre mí</a>
       <a href="#proyectos">Proyectos</a>
       <a class="nav-contact" href="#contacto">Hablemos <span aria-hidden="true">↗</span></a>
     </nav>
-  </header>
 
-  <main>
-    <section class="wrap hero" id="inicio">
-      <div>
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Disponible para nuevos proyectos</p>
-        <h1>Hola, soy<br><em>Tu Nombre.</em></h1>
-        <p class="hero-copy">Soy [tu profesión o especialidad]. Me gusta convertir ideas en proyectos útiles, claros y con personalidad.</p>
-        <div class="hero-actions">
-          <a class="button" href="#proyectos">Ver mis proyectos <span class="arrow" aria-hidden="true">↓</span></a>
-          <a class="button secondary" href="#contacto">Contactarme <span class="arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <div class="portrait-wrap" aria-label="Espacio para tu foto de perfil">
-        <div class="portrait" role="img" aria-label="Ilustración temporal de perfil">TN</div>
-        <div class="portrait-caption" aria-hidden="true"><span>UN POCO</span><span>de mí ✳</span></div>
-      </div>
-    </section>
-
-    <section class="wrap section" id="sobre-mi">
-      <div class="section-heading">
-        <div>
-          <p class="section-label">01 / Un poco sobre mí</p>
-          <h2>Curiosidad en acción.</h2>
-        </div>
-        <p class="section-note">Un espacio para contar quién sos, qué te inspira y cómo trabajás.</p>
-      </div>
-      <div class="about-grid">
-        <p class="about-intro">Creo en las buenas ideas, el trabajo hecho con intención y aprender algo nuevo en el camino.</p>
-        <div class="about-details">
-          <p>Me llamo Tu Nombre y soy [tu profesión, carrera o área]. Actualmente estoy [en qué estás trabajando o qué te interesa explorar].</p>
-          <p>Fuera de eso, disfruto [un interés personal, hobby o dato curioso]. Este portafolio reúne una selección de cosas que hice y de ideas que quiero compartir.</p>
-          <div class="tags" aria-label="Habilidades">
-            <span class="tag">Habilidad uno</span>
-            <span class="tag">Habilidad dos</span>
-            <span class="tag">Habilidad tres</span>
-            <span class="tag">Siempre aprendiendo</span>
+    <main>
+      <section class="hero" id="inicio">
+        <div class="hero-copy-wrap">
+          <p class="eyebrow">Hola, qué bueno que estés acá</p>
+          <h1>Soy <em>Tu Nombre.</em></h1>
+          <p class="hero-copy">Soy [tu profesión o especialidad]. Me gusta convertir ideas en proyectos útiles, claros y con personalidad.</p>
+          <div class="hero-actions">
+            <a class="button" href="#proyectos">Ver mis proyectos <span class="arrow" aria-hidden="true">↓</span></a>
+            <a class="button secondary" href="#contacto">Contactarme <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
-      </div>
-    </section>
+        <div class="portrait-wrap" aria-label="Espacio para tu foto de perfil">
+          <div class="portrait" role="img" aria-label="Ilustración temporal de perfil">TN</div>
+          <div class="portrait-caption" aria-hidden="true"><span>UN POCO</span><span>de mí ✳</span></div>
+        </div>
+      </section>
 
-    <section class="projects section" id="proyectos">
-      <div class="wrap">
+      <section class="section" id="sobre-mi">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">01 / Un poco sobre mí</p>
+            <h2>Curiosidad en acción.</h2>
+          </div>
+          <p class="section-note">Un espacio para contar quién sos, qué te inspira y cómo trabajás.</p>
+        </div>
+        <div class="about-grid">
+          <p class="about-intro">Creo en las buenas ideas, el trabajo hecho con intención y aprender algo nuevo en el camino.</p>
+          <div class="about-details">
+            <p>Me llamo Tu Nombre y soy [tu profesión, carrera o área]. Actualmente estoy [en qué estás trabajando o qué te interesa explorar].</p>
+            <p>Fuera de eso, disfruto [un interés personal, hobby o dato curioso]. Este portafolio reúne una selección de cosas que hice y de ideas que quiero compartir.</p>
+            <div class="tags" aria-label="Habilidades">
+              <span class="tag">Habilidad uno</span>
+              <span class="tag">Habilidad dos</span>
+              <span class="tag">Habilidad tres</span>
+              <span class="tag">Siempre aprendiendo</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section projects" id="proyectos">
         <div class="section-heading">
           <div>
             <p class="section-label">02 / Cosas que hice</p>
@@ -405,26 +101,26 @@
             </div>
           </article>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="wrap contact" id="contacto">
-      <div>
-        <p class="section-label">03 / Contacto</p>
-        <h2>¿Tenés una idea?<br>Hagámosla realidad.</h2>
-        <p class="contact-copy">Si querés charlar, colaborar o simplemente saludar, escribime. ¡Me encantaría saber de vos!</p>
-      </div>
-      <div class="contact-actions">
-        <a class="button" href="mailto:hola@tudominio.com">hola@tudominio.com <span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="social-link" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-        <a class="social-link" href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
-      </div>
-    </section>
-  </main>
+      <section class="section contact" id="contacto">
+        <div>
+          <p class="section-label">03 / Contacto</p>
+          <h2>¿Tenés una idea?<br>Hagámosla realidad.</h2>
+          <p class="contact-copy">Si querés charlar, colaborar o simplemente saludar, escribime. ¡Me encantaría saber de vos!</p>
+        </div>
+        <div class="contact-actions">
+          <a class="button" href="mailto:hola@tudominio.com">hola@tudominio.com <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="social-link" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a class="social-link" href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </section>
+    </main>
 
-  <footer class="wrap">
-    <span>© 2026 Tu Nombre. Hecho con cariño.</span>
-    <a class="social-link" href="#inicio">Volver arriba ↑</a>
-  </footer>
+    <footer class="window-footer">
+      <span>© 2026 Tu Nombre. Hecho con cariño.</span>
+      <a class="social-link" href="#inicio">Volver arriba ↑</a>
+    </footer>
+  </div>
 </body>
 </html>
