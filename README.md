@@ -33,6 +33,6 @@ The styles live in `style.css`, linked from the `<head>` of `index.html`. Number
 1. Push `index.html`, `style.css`, `script.js`, `longhorn.jpg`, and `Sin título.png` to the repository.
 2. Open **Settings → Pages** in GitHub.
 3. Under **Build and deployment**, choose **Deploy from a branch**, select the main branch and `/ (root)`, then save.
-4. GitHub Pages will show the published URL in the same section.
+4. The project site is published at `https://GianfrancoN.github.io/Portfolio-/`. The account root URL without `/Portfolio-/` is a different site and currently returns 404.
 
 No packages or build step are required. Keep the HTML, stylesheet, script, and image assets together in the repository root.
