@@ -1,124 +1,168 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10120f">
-  <meta name="description" content="Portafolio personal de Tu Nombre: proyectos, experiencia y formas de contacto.">
-  <title>Tu Nombre — Portafolio</title>
+  <meta name="description" content="Gianfranco is a Computer Engineering student at UNAJ with freelance experience in full-stack development and technical support, and founder of Impulsar Media.">
+  <title>Gianfranco — Personal Portfolio</title>
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <div class="portfolio-window">
     <header class="window-header">
-      <a class="brand" href="#inicio" aria-label="Tu Nombre, inicio">
-        <span class="brand-icon" aria-hidden="true">TN</span>
-        <span class="brand-copy"><strong>Tu Nombre</strong><small>Portafolio personal · 2026</small></span>
+      <a class="brand" href="#home" aria-label="Gianfranco, home">
+        <span class="brand-icon" aria-hidden="true">GN</span>
+        <span class="brand-copy"><strong>Gianfranco</strong><small>Personal portfolio · 2026</small></span>
       </a>
-      <span class="window-status"><span class="status-dot" aria-hidden="true"></span> Disponible para proyectos</span>
+      <span class="window-status"><span class="status-dot" aria-hidden="true"></span> Computer Engineering · UNAJ</span>
     </header>
 
-    <nav class="nav" aria-label="Navegación principal">
-      <a href="#sobre-mi">Sobre mí</a>
-      <a href="#proyectos">Proyectos</a>
-      <a class="nav-contact" href="#contacto">Hablemos <span aria-hidden="true">↗</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#tech-stack">Tech stack</a>
+      <a href="#projects">Projects</a>
+      <a href="#languages">Languages</a>
+      <a class="nav-contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
     </nav>
 
     <main>
-      <section class="hero" id="inicio">
+      <section class="hero" id="home">
         <div class="hero-copy-wrap">
-          <p class="eyebrow">Hola, qué bueno que estés acá</p>
-          <h1>Soy <em>Tu Nombre.</em></h1>
-          <p class="hero-copy">Soy [tu profesión o especialidad]. Me gusta convertir ideas en proyectos útiles, claros y con personalidad.</p>
+          <p class="eyebrow">Computer Engineering · Software Development · Technical Support</p>
+          <h1>Hi, I’m <em>Gianfranco.</em></h1>
+          <p class="hero-copy">Computer Engineering student at UNAJ with freelance experience in full-stack development and technical support. I also founded Impulsar Media, where I manage social media for clients.</p>
+          <div class="focus-list" aria-label="Areas of work">
+            <span><b aria-hidden="true">01</b> Full-stack development</span>
+            <span><b aria-hidden="true">02</b> Technical support</span>
+            <span><b aria-hidden="true">03</b> Social media management</span>
+          </div>
           <div class="hero-actions">
-            <a class="button" href="#proyectos">Ver mis proyectos <span class="arrow" aria-hidden="true">↓</span></a>
-            <a class="button secondary" href="#contacto">Contactarme <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="button" href="#projects">View selected projects <span class="arrow" aria-hidden="true">↓</span></a>
+            <a class="button secondary" href="#contact">Professional profile <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div class="portrait-wrap">
-          <img class="portrait-image" src="Sin%20t%C3%ADtulo.png" alt="Mi perro dentro de un marco verde retro">
+          <button class="portrait-trigger" type="button" aria-label="Show a greeting from the dog">
+            <img class="portrait-image" src="Sin%20t%C3%ADtulo.png" alt="My dog in a retro green frame">
+            <span class="portrait-greeting" aria-live="polite" aria-atomic="true"></span>
+          </button>
         </div>
       </section>
 
-      <section class="section" id="sobre-mi">
+      <section class="section" id="about">
         <div class="section-heading">
           <div>
-            <p class="section-label">01 / Un poco sobre mí</p>
-            <h2>Curiosidad en acción.</h2>
+            <p class="section-label">01 / Profile</p>
+            <h2>Software, support, and digital services.</h2>
           </div>
-          <p class="section-note">Un espacio para contar quién sos, qué te inspira y cómo trabajás.</p>
+          <p class="section-note">Based in Argentina · Universidad Nacional Arturo Jauretche</p>
         </div>
         <div class="about-grid">
-          <p class="about-intro">Creo en las buenas ideas, el trabajo hecho con intención y aprender algo nuevo en el camino.</p>
+          <p class="about-intro">I combine software development, technical support, and digital communication with a practical, problem-solving approach.</p>
           <div class="about-details">
-            <p>Me llamo Tu Nombre y soy [tu profesión, carrera o área]. Actualmente estoy [en qué estás trabajando o qué te interesa explorar].</p>
-            <p>Fuera de eso, disfruto [un interés personal, hobby o dato curioso]. Este portafolio reúne una selección de cosas que hice y de ideas que quiero compartir.</p>
-            <div class="tags" aria-label="Habilidades">
-              <span class="tag">Habilidad uno</span>
-              <span class="tag">Habilidad dos</span>
-              <span class="tag">Habilidad tres</span>
-              <span class="tag">Siempre aprendiendo</span>
-            </div>
+            <p>I am pursuing a degree in Computer Engineering at Universidad Nacional Arturo Jauretche (UNAJ). My freelance experience includes full-stack development and technical support.</p>
+            <p>I founded <strong>Impulsar Media</strong>, where I manage social media for clients. I am currently strengthening my Python skills and expanding my software development experience.</p>
           </div>
         </div>
       </section>
 
-      <section class="section projects" id="proyectos">
+      <section class="section" id="tech-stack">
         <div class="section-heading">
           <div>
-            <p class="section-label">02 / Cosas que hice</p>
-            <h2>Proyectos destacados.</h2>
+            <p class="section-label">02 / Technical skills</p>
+            <h2>Technical toolkit.</h2>
           </div>
-          <p class="section-note">Reemplazá estos ejemplos por tus trabajos, proyectos personales o colaboraciones.</p>
+          <p class="section-note">Languages, web technologies, databases, and tools used across my work and studies.</p>
+        </div>
+        <div class="stack-groups">
+          <article class="stack-group">
+            <h3><span aria-hidden="true">&lt;/&gt;</span> Web</h3>
+            <div class="stack-items"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          </article>
+          <article class="stack-group">
+            <h3><span aria-hidden="true">⌘</span> Programming</h3>
+            <div class="stack-items"><span class="tag">Python</span><span class="tag">C#</span><span class="tag">JavaScript</span><span class="tag">C</span><span class="tag">C++</span></div>
+          </article>
+          <article class="stack-group">
+            <h3><span aria-hidden="true">▤</span> Data</h3>
+            <div class="stack-items"><span class="tag">MySQL</span><span class="tag">SQLite</span><span class="tag">XAMPP</span></div>
+          </article>
+          <article class="stack-group">
+            <h3><span aria-hidden="true">⚙</span> Tools</h3>
+            <div class="stack-items"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section projects" id="projects">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">03 / Selected projects</p>
+            <h2>Applied software projects.</h2>
+          </div>
+          <p class="section-note">Desktop software and systems developed independently and as part of university coursework.</p>
         </div>
         <div class="project-grid">
           <article class="project-card">
-            <div class="project-art" aria-hidden="true"><div class="art-window"><div class="art-line"></div><div class="art-blocks"><span></span><span></span></div></div></div>
+            <div class="project-art project-art--autoclicker" aria-hidden="true"><div class="art-window"><div class="art-line"></div><div class="art-blocks"><span></span><span></span></div></div></div>
             <div class="project-info">
-              <div class="project-meta"><span>01 — Proyecto</span><span>2025</span></div>
-              <h3>Un proyecto tuyo</h3>
-              <p>Contá en una o dos frases qué hiciste y por qué vale la pena verlo.</p>
-              <a class="project-link" href="https://github.com/" target="_blank" rel="noreferrer">Ver proyecto <span aria-hidden="true">↗</span></a>
+              <div class="project-meta"><span>Desktop application</span><span>01</span></div>
+              <h3>Autoclicker</h3>
+              <p>A Windows desktop utility for automating mouse clicks. It provides a graphical interface, configurable mouse-button selection, and a keyboard shortcut; packaged with PyInstaller and distributed through GitHub Releases.</p>
+              <div class="tags project-tags"><span class="tag">Python</span><span class="tag">Tkinter</span><span class="tag">PyInstaller</span></div>
             </div>
           </article>
           <article class="project-card">
-            <div class="project-art" aria-hidden="true"><div class="art-window"><div class="art-line"></div><div class="art-blocks"><span></span><span></span></div></div></div>
+            <div class="project-art project-art--subastaya" aria-hidden="true"><div class="art-window"><div class="art-line"></div><div class="art-blocks"><span></span><span></span></div></div></div>
             <div class="project-info">
-              <div class="project-meta"><span>02 — Diseño</span><span>2024</span></div>
-              <h3>Otra idea genial</h3>
-              <p>Agregá el contexto, tu aporte y las herramientas que usaste.</p>
-              <a class="project-link" href="https://github.com/" target="_blank" rel="noreferrer">Ver proyecto <span aria-hidden="true">↗</span></a>
+              <div class="project-meta"><span>Team project · UNAJ</span><span>02</span></div>
+              <h3>SubastaYa</h3>
+              <p>A team-developed real-time auction platform completed as the final project for the Software Project course at UNAJ.</p>
             </div>
           </article>
           <article class="project-card">
-            <div class="project-art" aria-hidden="true"><div class="art-window"><div class="art-line"></div><div class="art-blocks"><span></span><span></span></div></div></div>
+            <div class="project-art project-art--tenis" aria-hidden="true"><div class="art-window"><div class="art-line"></div><div class="art-blocks"><span></span><span></span></div></div></div>
             <div class="project-info">
-              <div class="project-meta"><span>03 — Exploración</span><span>2024</span></div>
-              <h3>En proceso de algo</h3>
-              <p>También podés mostrar experimentos, aprendizajes o trabajos en equipo.</p>
-              <a class="project-link" href="https://github.com/" target="_blank" rel="noreferrer">Ver proyecto <span aria-hidden="true">↗</span></a>
+              <div class="project-meta"><span>University project · UNAJ</span><span>03</span></div>
+              <h3>Tenis Ahora</h3>
+              <p>A complete system developed as part of the Software Engineering course at UNAJ.</p>
             </div>
           </article>
         </div>
       </section>
 
-      <section class="section contact" id="contacto">
+      <section class="section" id="languages">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">04 / Communication</p>
+            <h2>Languages.</h2>
+          </div>
+          <p class="section-note">Comfortable working across Spanish and English.</p>
+        </div>
+        <div class="language-list">
+          <span class="language-badge"><strong>Spanish</strong><span>Native</span></span>
+          <span class="language-badge"><strong>English</strong><span>Upper-intermediate · B2</span></span>
+        </div>
+      </section>
+
+      <section class="section contact" id="contact">
         <div>
-          <p class="section-label">03 / Contacto</p>
-          <h2>¿Tenés una idea?<br>Hagámosla realidad.</h2>
-          <p class="contact-copy">Si querés charlar, colaborar o simplemente saludar, escribime. ¡Me encantaría saber de vos!</p>
+          <p class="section-label">05 / Contact</p>
+          <h2>Let’s discuss your next project.</h2>
+          <p class="contact-copy">For project inquiries or professional networking, connect with me through GitHub.</p>
         </div>
         <div class="contact-actions">
-          <a class="button" href="mailto:hola@tudominio.com">hola@tudominio.com <span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="social-link" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-          <a class="social-link" href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a class="button" href="https://github.com/GianfrancoN" target="_blank" rel="noopener noreferrer">Connect on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="social-link" href="https://GianfrancoN.github.io" target="_blank" rel="noopener noreferrer">View portfolio on GitHub Pages ↗</a>
         </div>
       </section>
     </main>
 
     <footer class="window-footer">
-      <span>© 2026 Tu Nombre. Hecho con cariño.</span>
-      <a class="social-link" href="#inicio">Volver arriba ↑</a>
+      <span>© 2026 Gianfranco. Made with care.</span>
+      <a class="social-link" href="#home">Back to top ↑</a>
     </footer>
   </div>
 </body>

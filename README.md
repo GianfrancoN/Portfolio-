@@ -1,37 +1,38 @@
-# Portafolio personal
+# Gianfranco's Portfolio
 
-Sitio estático hecho con HTML y CSS, sin frameworks, dependencias ni backend. Está preparado para publicarse en GitHub Pages. El diseño usa una ventana oscura con reflejos metálicos, botones biselados verdes y la imagen `longhorn.jpg` como fondo; no tiene barra lateral.
+A static personal portfolio built with HTML, CSS, and a small vanilla JavaScript interaction—no frameworks, dependencies, or backend required. It is ready to deploy with GitHub Pages and uses a glossy retro window design with the `longhorn.jpg` wallpaper.
 
-## Personalización rápida
+## About the content
 
-1. Abrí `index.html` y reemplazá `Tu Nombre`, `[tu profesión o especialidad]` y los textos de ejemplo por tu información.
-2. Actualizá las tarjetas de proyectos: título, descripción, año y enlaces. Podés cambiar las ilustraciones de muestra por imágenes tuyas.
-3. Cambiá `hola@tudominio.com`, LinkedIn y GitHub por tus datos y perfiles reales.
-4. La imagen `Sin título.png` ya se muestra centrada en la presentación, a 280 px, con su marco retro y una animación flotante sutil. Para cambiarla, reemplazá el archivo o actualizá el `src` de `.portrait-image` en `index.html`.
-5. Editá `style.css` para cambiar colores y apariencia. La paleta principal está agrupada al principio en `:root`.
-6. Si cambiás el nombre o la descripción del sitio, actualizá también el `<title>` y la meta descripción del `<head>`.
+The portfolio presents Gianfranco's Computer Engineering studies at Universidad Nacional Arturo Jauretche (UNAJ), freelance full-stack development and technical support experience, social media business Impulsar Media, skills, projects, and language proficiency.
 
-## Cómo está organizado el CSS
+The project descriptions come from the supplied profile. Specific repository URLs for Autoclicker, SubastaYa, and Tenis Ahora, as well as LinkedIn and email details, were not provided, so the page does not invent those links. The contact section links to the real GitHub profile.
 
-Los estilos viven en `style.css`, enlazado desde el `<head>` de `index.html`. Está dividido en bloques numerados para que puedas ubicar cada parte:
+The image `Sin título.png` appears centered in the hero at 280 px, inside its retro frame, with a subtle floating animation. Clicking or keyboard-activating the portrait cycles through short greetings, with a brief cooldown between them. Replace the image or update the `.portrait-image` `src` in `index.html` to use another picture.
 
-1. **Paleta y medidas (`:root`)**: variables de color y familias tipográficas que reutiliza el resto del archivo.
-2. **Fondo**: `longhorn.jpg` a pantalla completa con una capa oscura ligera para mantener el contraste.
-3. **Ventana principal**: tamaño, esquinas redondeadas, vidrio oscuro, contorno brillante y reflejo metálico superior.
-4. **Cabecera**: nombre, monograma y punto de disponibilidad.
-5. **Navegación**: menú horizontal y botones biselados con degradado, brillo y estados al pasar el cursor.
-6. **Presentación**: título, texto, botones de llamada a la acción e imagen centrada con fondo transparente y sombra.
-7. **Secciones personales**: barras de título oscuras, separadores, texto biográfico y etiquetas de habilidades.
-8. **Proyectos**: tarjetas oscuras con bordes verdes y miniaturas abstractas que podés sustituir por tus imágenes.
-9. **Contacto y pie**: enlaces de contacto y cierre de la ventana.
-10. **Ajustes de pantalla**: reorganiza columnas y espacios para tabletas y celulares.
-11. **Accesibilidad**: reduce el movimiento si el sistema operativo tiene activada esa preferencia.
+Edit `style.css` to change the colors and appearance. The main palette is grouped in `:root` at the top of the file.
 
-## Publicar en GitHub Pages
+## CSS overview
 
-1. Subí los archivos al repositorio de GitHub.
-2. En el repositorio, abrí **Settings → Pages**.
-3. En **Build and deployment**, elegí **Deploy from a branch**, seleccioná la rama principal y la carpeta `/ (root)`, y guardá.
-4. GitHub Pages publicará el sitio y mostrará su dirección en la misma sección.
+The styles live in `style.css`, linked from the `<head>` of `index.html`. Numbered sections make it easier to find each part:
 
-No hace falta instalar paquetes ni ejecutar un proceso de compilación. Asegurate de subir `index.html`, `style.css`, `longhorn.jpg` y `Sin título.png` juntos; GitHub Pages los publica desde el propio repositorio.
+1. **Palette and typography (`:root`)**: reusable color and font variables.
+2. **Background**: full-screen `longhorn.jpg` with a subtle dark overlay for contrast.
+3. **Main window**: rounded dark glass panel, highlights, and metallic reflection.
+4. **Header**: monogram, name, and university label.
+5. **Navigation**: horizontal menu and glossy beveled buttons.
+6. **Hero**: introduction, focus areas, calls to action, and portrait.
+7. **About and toolkit**: bio, technology groups, and languages.
+8. **Projects**: project cards with distinct CSS-made preview panels.
+9. **Contact and footer**: GitHub links and page footer.
+10. **Responsive layout**: adjustments for tablets and phones.
+11. **Accessibility**: respects reduced-motion preferences.
+
+## Deploy with GitHub Pages
+
+1. Push `index.html`, `style.css`, `script.js`, `longhorn.jpg`, and `Sin título.png` to the repository.
+2. Open **Settings → Pages** in GitHub.
+3. Under **Build and deployment**, choose **Deploy from a branch**, select the main branch and `/ (root)`, then save.
+4. GitHub Pages will show the published URL in the same section.
+
+No packages or build step are required. Keep the HTML, stylesheet, script, and image assets together in the repository root.

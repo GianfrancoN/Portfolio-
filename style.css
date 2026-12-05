@@ -1,4 +1,4 @@
-/* 1. Paleta y tipografías: cambiá estas variables para ajustar todo el tema. */
+/* 1. Palette and typography: edit these variables to customize the theme. */
 :root {
   color-scheme: dark;
   --page-deep: #10180b;
@@ -17,7 +17,7 @@
   --sans: "Segoe UI", Tahoma, Arial, sans-serif;
 }
 
-/* 2. Fondo: wallpaper del repositorio con una capa oscura ligera para dar contraste. */
+/* 2. Background: repository wallpaper with a subtle dark overlay for contrast. */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -40,7 +40,7 @@ body {
 a { color: inherit; }
 a:focus-visible { outline: 3px solid var(--green-light); outline-offset: 4px; }
 
-/* 3. Ventana principal: vidrio oscuro, contorno luminoso y reflejo superior. */
+/* 3. Main window: dark glass, luminous border, and top reflection. */
 .portfolio-window {
   position: relative;
   z-index: 1;
@@ -75,7 +75,7 @@ a:focus-visible { outline: 3px solid var(--green-light); outline-offset: 4px; }
   pointer-events: none;
 }
 
-/* 4. Cabecera: identidad del sitio y pequeño indicador de disponibilidad. */
+/* 4. Header: site identity and university label. */
 .window-header {
   display: flex;
   position: relative;
@@ -104,6 +104,12 @@ a:focus-visible { outline: 3px solid var(--green-light); outline-offset: 4px; }
   font-size: 15px;
   font-weight: 800;
   text-shadow: 0 1px 4px var(--shadow);
+  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+}
+.brand:hover .brand-icon {
+  transform: rotate(-8deg) scale(1.06);
+  filter: brightness(1.12);
+  box-shadow: inset 0 1px 6px rgba(255, 255, 255, .78), 0 0 21px rgba(64, 255, 68, .68), 0 6px 16px var(--shadow);
 }
 .brand-copy { display: grid; gap: 4px; }
 .brand-copy strong { font-size: 22px; font-weight: 400; letter-spacing: -.025em; text-shadow: 0 1px 4px #000; }
@@ -123,7 +129,7 @@ a:focus-visible { outline: 3px solid var(--green-light); outline-offset: 4px; }
   box-shadow: 0 0 10px var(--green);
 }
 
-/* 5. Navegación: botones biselados inspirados en interfaces clásicas. */
+/* 5. Navigation: beveled buttons inspired by classic interfaces. */
 .nav {
   position: relative;
   display: flex;
@@ -179,7 +185,7 @@ a:focus-visible { outline: 3px solid var(--green-light); outline-offset: 4px; }
 }
 .nav .nav-contact { margin-left: auto; }
 
-/* 6. Presentación: titular, texto, botones y marco de foto reemplazable. */
+/* 6. Hero: headline, introduction, calls to action, and replaceable portrait. */
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(240px, .75fr);
@@ -216,7 +222,33 @@ h1 em {
   font-size: 15px;
   line-height: 1.8;
 }
-.hero-copy { max-width: 470px; margin: 22px 0 0; }
+.hero-copy { max-width: 500px; margin: 22px 0 0; font-size: 16px; }
+.focus-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 20px;
+}
+.focus-list span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid rgba(220, 244, 202, .24);
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .025));
+  color: #e1e9d8;
+  font-size: 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1);
+  transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.focus-list b { color: var(--green-light); font-size: 9px; }
+.focus-list span:hover {
+  transform: translateY(-2px);
+  border-color: rgba(165, 255, 129, .58);
+  background: linear-gradient(180deg, rgba(91, 225, 59, .18), rgba(255, 255, 255, .035));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .28), 0 0 10px rgba(73, 226, 58, .12);
+}
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
 .button { min-height: 40px; padding: 0 15px; }
 .button.secondary {
@@ -224,7 +256,28 @@ h1 em {
   background: linear-gradient(180deg, #777a72 0%, #363832 36%, #171914 72%, #30322d 100%);
 }
 .arrow { font-size: 16px; line-height: 1; }
-.portrait-wrap { width: min(100%, 280px); justify-self: center; }
+.portrait-wrap { position: relative; width: min(100%, 280px); justify-self: center; }
+.portrait-wrap::before {
+  position: absolute;
+  z-index: -1;
+  inset: 18% 7%;
+  content: "";
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(141, 231, 66, .35), transparent 70%);
+  filter: blur(15px);
+}
+.portrait-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.portrait-trigger:focus-visible { outline: 3px solid var(--green-light); outline-offset: 4px; }
 .portrait-image {
   display: block;
   width: 100%;
@@ -233,13 +286,61 @@ h1 em {
   object-position: center;
   filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .42));
   animation: portrait-float 4.5s ease-in-out infinite;
+  transition: filter .3s ease;
+}
+.portrait-wrap:hover .portrait-image { filter: drop-shadow(0 9px 15px rgba(90, 233, 64, .3)); }
+.portrait-greeting {
+  position: absolute;
+  z-index: 1;
+  top: 5px;
+  right: 0;
+  left: 0;
+  display: inline-flex;
+  width: max-content;
+  min-height: 26px;
+  align-items: center;
+  margin: 0 auto;
+  padding: 6px 12px;
+  border: 1px solid rgba(0, 0, 0, .14);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fff, #f3f3f3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 5px 15px rgba(0, 0, 0, .3);
+  color: #171717;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--sans);
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-55%) scale(.94);
+  transform-origin: center bottom;
+  transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
+}
+.portrait-greeting::after {
+  position: absolute;
+  bottom: -4px;
+  left: calc(50% - 4px);
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid rgba(0, 0, 0, .14);
+  border-bottom: 1px solid rgba(0, 0, 0, .14);
+  background: #f5f5f5;
+  content: "";
+  transform: rotate(45deg);
+}
+.portrait-greeting.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-100%) scale(1);
 }
 @keyframes portrait-float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-7px); }
 }
 
-/* 7. Secciones personales: separadores, títulos, párrafos y etiquetas. */
+/* 7. Profile sections: dividers, headings, biography, and skill tags. */
 .section {
   padding: 30px 0;
   border-top: 1px solid rgba(226, 232, 219, .22);
@@ -291,9 +392,70 @@ h2 {
   background: var(--glass-light);
   color: var(--muted);
   font-size: 11px;
+  transition: transform .18s ease, border-color .18s ease, color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.tag:hover {
+  transform: translateY(-2px);
+  border-color: rgba(159, 255, 124, .62);
+  background: rgba(88, 189, 50, .16);
+  color: var(--text);
+  box-shadow: 0 3px 9px rgba(0, 0, 0, .25), 0 0 8px rgba(76, 222, 56, .12);
+}
+.stack-groups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.stack-group {
+  padding: 16px;
+  border: 1px solid rgba(170, 205, 137, .42);
+  border-radius: 5px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .055), transparent 55%), rgba(9, 13, 9, .58);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 4px 12px rgba(0, 0, 0, .28);
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease, background .22s ease;
+}
+.stack-group:hover {
+  transform: translateY(-3px);
+  border-color: rgba(145, 245, 103, .68);
+  background: linear-gradient(145deg, rgba(111, 201, 72, .12), transparent 55%), rgba(9, 13, 9, .7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 8px 18px rgba(0, 0, 0, .34), 0 0 12px rgba(94, 221, 63, .12);
+}
+.stack-group h3 {
+  margin: 0 0 12px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+}
+.stack-group h3 span {
+  display: inline-block;
+  min-width: 22px;
+  color: var(--green-light);
+  font-weight: 700;
+}
+.stack-items { display: flex; flex-wrap: wrap; gap: 7px; }
+.stack-items .tag { padding: 6px 9px; }
+.project-tags { margin-top: 12px; }
+.language-list { display: flex; flex-wrap: wrap; gap: 12px; }
+.language-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 15px;
+  border: 1px solid rgba(170, 205, 137, .48);
+  border-radius: 5px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .09), transparent), rgba(9, 13, 9, .58);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13);
+  font-size: 12px;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.language-badge span { color: var(--muted); }
+.language-badge:hover {
+  transform: translateY(-2px);
+  border-color: rgba(145, 245, 103, .68);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 5px 13px rgba(0, 0, 0, .3);
 }
 
-/* 8. Proyectos: tarjetas translúcidas con dibujos de interfaz como placeholders. */
+/* 8. Projects: translucent cards with CSS-made interface previews. */
 .projects {
   margin: 12px -40px;
   padding: 24px 40px;
@@ -309,10 +471,11 @@ h2 {
   border-radius: 5px;
   background: linear-gradient(145deg, rgba(255, 255, 255, .06), transparent 55%), rgba(9, 13, 9, .7);
   box-shadow: 0 5px 15px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .1);
-  transition: transform .2s ease, border-color .2s ease;
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
 }
-.project-card:hover { transform: translateY(-3px); border-color: var(--green-light); box-shadow: 0 0 12px rgba(87, 231, 53, .25), 0 7px 15px var(--shadow); }
+.project-card:hover { transform: translateY(-4px); border-color: var(--green-light); box-shadow: 0 0 15px rgba(87, 231, 53, .28), 0 9px 18px var(--shadow); }
 .project-art {
+  position: relative;
   display: grid;
   min-height: 165px;
   place-items: center;
@@ -320,7 +483,56 @@ h2 {
   background: radial-gradient(ellipse at center, rgba(118, 177, 42, .52), transparent 78%), linear-gradient(135deg, #242b1c, #111510);
   border-bottom: 1px solid rgba(171, 210, 135, .3);
 }
+.project-art::after {
+  position: absolute;
+  z-index: 2;
+  top: -40%;
+  bottom: -40%;
+  left: -45%;
+  width: 28%;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgba(239, 255, 222, .27), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transform: skewX(-20deg) translateX(-130%);
+  transition: transform .65s ease, opacity .18s ease;
+}
+.project-art::before {
+  position: absolute;
+  z-index: 3;
+  top: 10px;
+  left: 11px;
+  padding: 4px 7px;
+  border: 1px solid rgba(226, 242, 207, .38);
+  border-radius: 3px;
+  background: rgba(5, 9, 5, .52);
+  color: rgba(240, 249, 232, .85);
+  content: "DESKTOP APP";
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+.project-art--subastaya {
+  background:
+    radial-gradient(ellipse at 70% 40%, rgba(52, 181, 195, .42), transparent 55%),
+    linear-gradient(135deg, #182728, #111510);
+  border-color: rgba(97, 204, 207, .42);
+}
+.project-art--subastaya::before { content: "LIVE AUCTION"; }
+.project-art--subastaya .art-line { background: #7de8de; box-shadow: 0 0 7px rgba(80, 222, 209, .55); }
+.project-art--tenis {
+  background:
+    radial-gradient(ellipse at 55% 40%, rgba(68, 153, 101, .46), transparent 60%),
+    linear-gradient(135deg, #17271d, #101510);
+  border-color: rgba(128, 207, 123, .42);
+}
+.project-art--tenis::before { content: "SYSTEM PROJECT"; }
+.project-art--tenis .art-line { background: #b6e783; box-shadow: 0 0 7px rgba(169, 225, 109, .55); }
+.project-art--subastaya .art-window { transform: rotate(2deg); }
+.project-art--tenis .art-window { transform: rotate(-1deg); }
 .art-window {
+  position: relative;
+  z-index: 1;
   width: 68%;
   min-height: 105px;
   padding: 13px;
@@ -329,15 +541,25 @@ h2 {
   background: linear-gradient(180deg, #55584f 0%, #191c17 24%, rgba(7, 10, 7, .96) 100%);
   box-shadow: 0 7px 18px var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .38);
   transform: rotate(-3deg);
+  transition: transform .28s ease, box-shadow .28s ease;
 }
-.project-card:nth-child(2) .art-window { transform: rotate(3deg); }
+.project-card:hover .project-art::after {
+  opacity: 1;
+  transform: skewX(-20deg) translateX(590%);
+}
+.project-card:nth-child(2):not(:hover) .art-window { transform: rotate(3deg); }
+.project-card:hover .art-window {
+  transform: rotate(0) scale(1.045);
+  box-shadow: 0 10px 24px var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .48), 0 0 12px rgba(179, 238, 131, .13);
+}
 .art-line { width: 38%; height: 5px; margin-bottom: 10px; border-radius: 2px; background: var(--green-light); box-shadow: 0 0 7px rgba(53, 227, 69, .65); }
 .art-blocks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .art-blocks span { height: 48px; border: 1px solid var(--glass-edge); border-radius: 4px; background: var(--glass-light); }
 .project-info { padding: 17px; }
 .project-meta { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 10px; }
-.project-info h3 { margin: 12px 0 7px; font-size: 18px; letter-spacing: -.03em; }
-.project-info p { min-height: 42px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.project-info h3 { margin: 12px 0 7px; font-size: 18px; letter-spacing: -.03em; transition: color .2s ease; }
+.project-card:hover .project-info h3 { color: #a4ff79; }
+.project-info p { min-height: 0; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
 .project-link,
 .social-link {
   display: inline-flex;
@@ -350,10 +572,13 @@ h2 {
   text-underline-offset: 2px;
 }
 .project-link { margin-top: 16px; }
+.project-link,
+.social-link { transition: color .18s ease, transform .18s ease; }
 .project-link:hover,
 .social-link:hover { color: #8dff79; text-underline-offset: 3px; }
+.social-link:hover { transform: translateX(2px); }
 
-/* 9. Contacto y pie: llamadas a la acción y cierre de la ventana. */
+/* 9. Contact and footer: calls to action and the window's closing section. */
 .contact { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 25px; }
 .contact h2 { max-width: 600px; font-size: 24px; }
 .contact-copy { max-width: 430px; margin: 14px 0 0; font-size: 14px; }
@@ -369,19 +594,21 @@ h2 {
   font-size: 11px;
 }
 
-/* 10. Ajustes de pantalla: apila columnas y reduce márgenes en dispositivos chicos. */
+/* 10. Responsive layout: stack columns and tighten spacing on smaller screens. */
 @media (max-width: 760px) {
   .portfolio-window { width: min(100% - 28px, 620px); margin: 14px auto; padding: 0 25px; border-radius: 28px 28px 18px 18px; }
   .window-header { min-height: 82px; }
   .window-status { font-size: 0; }
   .window-status .status-dot { width: 10px; height: 10px; }
   .hero { grid-template-columns: 1fr; gap: 38px; padding: 56px 0; }
+  .focus-list { gap: 6px; }
   .portrait-wrap { justify-self: center; }
   .section { padding: 24px 0; }
   .section-heading { align-items: flex-start; flex-direction: column; gap: 5px; text-align: left; }
   .section-heading > div { align-items: baseline; flex-wrap: wrap; }
   .section-note { max-width: none; }
   .about-grid { grid-template-columns: 1fr; gap: 20px; }
+  .stack-groups { grid-template-columns: 1fr 1fr; }
   .projects { margin: 10px -25px; padding: 20px 25px; }
   .project-grid { grid-template-columns: 1fr 1fr; }
   .project-card:last-child { grid-column: 1 / -1; }
@@ -403,13 +630,14 @@ h2 {
   .project-card:last-child { grid-column: auto; }
   .project-art,
   .project-card:last-child .project-art { min-height: 165px; }
+  .stack-groups { grid-template-columns: 1fr; }
   .projects { margin: 10px -16px; padding: 17px 16px; }
   .section-heading > div { align-items: flex-start; flex-direction: column; gap: 3px; }
   .section-heading h2 { font-size: 16px; }
   .window-footer { align-items: flex-start; flex-direction: column; justify-content: center; padding: 15px 0; }
 }
 
-/* 11. Accesibilidad: respeta la preferencia del sistema por menos movimiento. */
+/* 11. Accessibility: respect the system preference for reduced motion. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -418,4 +646,15 @@ h2 {
     transition-duration: .01ms !important;
   }
   .portrait-image { animation: none !important; }
+  .brand:hover .brand-icon,
+  .nav a:hover,
+  .button:hover,
+  .focus-list span:hover,
+  .tag:hover,
+  .stack-group:hover,
+  .language-badge:hover,
+  .project-card:hover,
+  .project-card:hover .art-window,
+  .social-link:hover { transform: none !important; }
+  .project-card:hover .project-art::after { opacity: 0; }
 }
