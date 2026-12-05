@@ -1,6 +1,6 @@
 # Gianfranco's Portfolio
 
-A static personal portfolio built with HTML, CSS, and a small vanilla JavaScript interaction—no frameworks, dependencies, or backend required. It is ready to deploy with GitHub Pages and uses a glossy retro window design with the `longhorn.jpg` wallpaper.
+A static personal portfolio built with HTML, CSS, and small vanilla JavaScript interactions—no frameworks, dependencies, or backend required. The portrait greeting sounds are local MP3 files played in the browser. It is ready to deploy with GitHub Pages and uses a glossy retro window design with the `longhorn.jpg` wallpaper.
 
 ## About the content
 
@@ -8,7 +8,7 @@ The portfolio presents Gianfranco's Computer Engineering studies at Universidad 
 
 The project descriptions come from the supplied profile. Specific repository URLs for Autoclicker, SubastaYa, and Tenis Ahora, as well as LinkedIn and email details, were not provided, so the page does not invent those links. The contact section links to the real GitHub profile.
 
-The image `Sin título.png` appears centered in the hero at 280 px, inside its retro frame, with a subtle floating animation. Clicking or keyboard-activating the portrait cycles through short greetings, with a brief cooldown between them. Replace the image or update the `.portrait-image` `src` in `index.html` to use another picture.
+The image `Sin título.png` appears centered in the hero at 280 px, inside its retro frame, with a subtle floating animation. Clicking or keyboard-activating the portrait cycles through short greetings and local sound effects, with a brief cooldown and a 20% chance of a surprise on each accepted click. Replace the image or update the `.portrait-image` `src` in `index.html` to use another picture.
 
 Edit `style.css` to change the colors and appearance. The main palette is grouped in `:root` at the top of the file.
 
@@ -30,7 +30,7 @@ The styles live in `style.css`, linked from the `<head>` of `index.html`. Number
 
 ## Deploy with GitHub Pages
 
-1. Push `index.html`, `style.css`, `script.js`, `longhorn.jpg`, and `Sin título.png` to the repository.
+1. Push `index.html`, `style.css`, `script.js`, `longhorn.jpg`, `Sin título.png`, `Grabación-2026-12-05-163417.mp3`, `freesound_community-dogbark-92344.mp3`, and `a-real-fart.mp3` to the repository.
 2. Open **Settings → Pages** in GitHub.
 3. Under **Build and deployment**, choose **Deploy from a branch**, select the main branch and `/ (root)`, then save.
 4. The project site is published at `https://GianfrancoN.github.io/Portfolio-/`. The account root URL without `/Portfolio-/` is a different site and currently returns 404.
