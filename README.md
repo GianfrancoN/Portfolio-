@@ -19,8 +19,8 @@ The styles live in `style.css`, linked from the `<head>` of `index.html`. Number
 1. **Palette and typography (`:root`)**: reusable color and font variables.
 2. **Background**: full-screen `longhorn.jpg` with a subtle dark overlay for contrast.
 3. **Main window**: rounded dark glass panel, highlights, and metallic reflection.
-4. **Header**: monogram, name, and university label.
-5. **Navigation**: horizontal menu and glossy beveled buttons.
+4. **Header**: embossed welcome title, with no monogram icon.
+5. **Navigation**: continuous segmented bar inspired by classic website headers.
 6. **Hero**: introduction, focus areas, calls to action, and portrait.
 7. **About and toolkit**: bio, technology groups, and languages.
 8. **Projects**: project cards with distinct CSS-made preview panels.
@@ -30,7 +30,7 @@ The styles live in `style.css`, linked from the `<head>` of `index.html`. Number
 
 ## Deploy with GitHub Pages
 
-1. Push `index.html`, `style.css`, `script.js`, `longhorn.jpg`, `Sin título.png`, `Grabación-2026-12-05-163417.mp3`, `freesound_community-dogbark-92344.mp3`, and `a-real-fart.mp3` to the repository.
+1. Push `index.html`, `style.css`, `script.js`, `longhorn.jpg`, `Sin título.png`, `hi.MP3`, `woof.MP3`, and `oops.MP3` to the repository.
 2. Open **Settings → Pages** in GitHub.
 3. Under **Build and deployment**, choose **Deploy from a branch**, select the main branch and `/ (root)`, then save.
 4. The project site is published at `https://GianfrancoN.github.io/Portfolio-/`. The account root URL without `/Portfolio-/` is a different site and currently returns 404.

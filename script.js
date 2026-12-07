@@ -2,9 +2,9 @@ const portraitTrigger = document.querySelector(".portrait-trigger");
 const portraitGreeting = document.querySelector(".portrait-greeting");
 
 if (portraitTrigger && portraitGreeting) {
-  const voiceSound = new Audio(new URL("Grabación-2026-12-05-163417.mp3", document.baseURI).href);
-  const barkSound = new Audio(new URL("freesound_community-dogbark-92344.mp3", document.baseURI).href);
-  const fartSound = new Audio(new URL("a-real-fart.mp3", document.baseURI).href);
+  const voiceSound = new Audio(new URL("hi.MP3", document.baseURI).href);
+  const barkSound = new Audio(new URL("woof.MP3", document.baseURI).href);
+  const fartSound = new Audio(new URL("oops.MP3", document.baseURI).href);
   const sounds = [voiceSound, barkSound, fartSound];
   const greetings = [
     { text: "Hi", sound: voiceSound },
