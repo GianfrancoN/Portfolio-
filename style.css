@@ -422,6 +422,7 @@ h2 {
   font-size: clamp(19px, 2.4vw, 25px);
   line-height: 1.4;
 }
+.about-summary-copy { margin: 16px 0 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
 .about-details { font-size: 14px; }
 .about-details p { margin: 0 0 13px; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }

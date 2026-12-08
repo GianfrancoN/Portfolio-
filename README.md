@@ -1,6 +1,6 @@
 # Gianfranco's Portfolio
 
-A static personal portfolio built with HTML, CSS, and small vanilla JavaScript interactions—no frameworks, dependencies, or backend required. The portrait greeting sounds are local MP3 files played in the browser. It is ready to deploy with GitHub Pages and uses a glossy retro window design with the `longhorn.jpg` wallpaper.
+A static personal portfolio built with HTML, CSS, and small vanilla JavaScript interactions—no frameworks, dependencies, or backend required. Interface clicks and portrait greetings use local MP3 files played in the browser. It is ready to deploy with GitHub Pages and uses a glossy retro window design with the `longhorn.jpg` wallpaper.
 
 ## About the content
 
@@ -30,7 +30,7 @@ The styles live in `style.css`, linked from the `<head>` of `index.html`. Number
 
 ## Deploy with GitHub Pages
 
-1. Push `index.html`, `style.css`, `script.js`, `longhorn.jpg`, `Sin título.png`, `hi.MP3`, `woof.MP3`, and `oops.MP3` to the repository.
+1. Push `index.html`, `style.css`, `script.js`, `longhorn.jpg`, `Sin título.png`, `click.mp3`, `hi.MP3`, `woof.MP3`, and `oops.MP3` to the repository.
 2. Open **Settings → Pages** in GitHub.
 3. Under **Build and deployment**, choose **Deploy from a branch**, select the main branch and `/ (root)`, then save.
 4. The project site is published at `https://GianfrancoN.github.io/Portfolio-/`. The account root URL without `/Portfolio-/` is a different site and currently returns 404.
