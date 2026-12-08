@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#10120f">
   <meta name="description" content="Gianfranco is a Computer Engineering student at UNAJ with freelance experience in full-stack development and technical support, and founder of Impulsar Media.">
   <title>Gianfranco — Personal Portfolio</title>
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=19">
   <script src="script.js?v=8" defer></script>
 </head>
 <body>
@@ -15,13 +15,24 @@
       <a class="brand" href="#home" aria-label="Welcome to Gianfranco’s personal portfolio, home">
         <span class="brand-copy"><span>Welcome to</span><strong>Gianfranco’s</strong><span class="brand-tail">personal portfolio</span></span>
       </a>
-      <span class="window-status">Gianfranco’s Personal Portfolio · 2026</span>
+      <div class="window-header-meta">
+        <span class="window-status">Gianfranco’s Personal Portfolio · 2026</span>
+        <div class="header-links" aria-label="Contact links">
+          <a class="social-link" href="https://github.com/GianfrancoN" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <!-- TODO: Replace the placeholder with your real LinkedIn profile URL. -->
+          <a class="social-link" href="#">LinkedIn</a>
+          <!-- TODO: Replace the placeholder with your real email address. -->
+          <a class="social-link" href="#">Email</a>
+        </div>
+      </div>
     </header>
 
     <nav class="nav" aria-label="Main navigation">
       <a href="#about">About</a>
-      <a href="#tech-stack">Tech stack</a>
       <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#tech-stack">Tech stack</a>
+      <a href="#education">Education</a>
       <a href="#languages">Languages</a>
       <a class="nav-contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
     </nav>
@@ -53,52 +64,25 @@
             <h2>Personal Profile
             </h2>
           </div>
-          <p class="section-note">Based in Argentina · Universidad Nacional Arturo Jauretche</p>
+          <p class="section-note">Who I am and what I do.</p>
         </div>
         <div class="about-grid">
           <div class="about-summary">
             <p class="about-intro">I learn by building: small tools, team projects, and real client work.</p>
-            <p class="about-summary-copy">I'm a third-year Computer Engineering student at UNAJ. Since 2025 I've been doing freelance web development and technical support, mostly with HTML, CSS, JavaScript and MySQL, and I also write Python and C#.</p>
+            <p class="about-summary-copy">I'm a third-year Computer Engineering student at UNAJ (Arturo Jauretche National University). Since 2025 I've been doing freelance web development and technical support, mostly with HTML, CSS, JavaScript and MySQL, and I also write Python and C#.</p>
           </div>
           <div class="about-details">
             <p>I worked on SubastaYa, an online auction platform, where I built the front end and designed the database. I also worked with a team of five on Tenis Ahora, a court booking system. On my own, I made an Autoclicker in Python that you can download as a Windows app.</p>
             <p>I also run <strong>Impulsar Media</strong>, where I manage social media for small businesses. I'm looking for a junior role in software development or IT support, remote if possible.</p>
           </div>
         </div>
-      </section>
-
-      <section class="section" id="tech-stack">
-        <div class="section-heading">
-          <div>
-            <p class="section-label">02 / Technical skills</p>
-            <h2>Technical toolkit.</h2>
-          </div>
-          <p class="section-note">Languages, web technologies, databases, and tools used across my work and studies.</p>
-        </div>
-        <div class="stack-groups">
-          <article class="stack-group">
-            <h3><span aria-hidden="true">&lt;/&gt;</span> Web</h3>
-            <div class="stack-items"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
-          </article>
-          <article class="stack-group">
-            <h3><span aria-hidden="true">⌘</span> Programming</h3>
-            <div class="stack-items"><span class="tag">Python</span><span class="tag">C#</span><span class="tag">JavaScript</span><span class="tag">C</span><span class="tag">C++</span></div>
-          </article>
-          <article class="stack-group">
-            <h3><span aria-hidden="true">▤</span> Data</h3>
-            <div class="stack-items"><span class="tag">MySQL</span><span class="tag">SQLite</span><span class="tag">XAMPP</span></div>
-          </article>
-          <article class="stack-group">
-            <h3><span aria-hidden="true">⚙</span> Tools</h3>
-            <div class="stack-items"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span></div>
-          </article>
-        </div>
+        <p class="about-location">Based in Argentina</p>
       </section>
 
       <section class="section projects" id="projects">
         <div class="section-heading">
           <div>
-            <p class="section-label">03 / Selected projects</p>
+            <p class="section-label">02 / Selected projects</p>
             <h2>Applied software projects.</h2>
           </div>
           <p class="section-note">Desktop software and systems developed independently and as part of university coursework.</p>
@@ -132,10 +116,107 @@
         </div>
       </section>
 
+      <section class="section" id="experience">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">03 / Experience</p>
+            <h2>Professional experience.</h2>
+          </div>
+          <p class="section-note">Freelance work and independent business.</p>
+        </div>
+        <div class="experience-list">
+          <article class="stack-group experience-item">
+            <h3>Freelance Web Developer &amp; Technical Support</h3>
+            <div class="project-meta experience-meta">
+              <span>UnikuoWeb</span>
+              <time datetime="2025-06">Jun 2025 - Present</time>
+            </div>
+            <ul class="experience-bullets">
+              <li>TODO: Add verified details about my work.</li>
+            </ul>
+          </article>
+          <article class="stack-group experience-item">
+            <h3>Freelance Social Media Manager</h3>
+            <div class="project-meta experience-meta">
+              <span>Impulsar Media (my own business)</span>
+              <time datetime="2025">2025 - Present</time>
+            </div>
+            <ul class="experience-bullets">
+              <li>Manage social media for small businesses.</li>
+              <li>Handle content, calendars, and publishing.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="tech-stack">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">04 / Technical skills</p>
+            <h2>Technical toolkit.</h2>
+          </div>
+          <p class="section-note">What I work with.</p>
+        </div>
+        <div class="stack-groups">
+          <article class="stack-group">
+            <h3><span aria-hidden="true">&lt;/&gt;</span> Development</h3>
+            <div class="stack-items"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">C#</span><span class="tag">C</span><span class="tag">C++</span></div>
+          </article>
+          <article class="stack-group">
+            <h3><span aria-hidden="true">▤</span> Data</h3>
+            <div class="stack-items"><span class="tag">MySQL</span><span class="tag">SQLite</span></div>
+          </article>
+          <article class="stack-group">
+            <h3><span aria-hidden="true">⚙</span> Tools</h3>
+            <div class="stack-items"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span><span class="tag">XAMPP</span></div>
+          </article>
+          <article class="stack-group">
+            <h3><span aria-hidden="true">⌘</span> IT Support</h3>
+            <div class="stack-items"><span class="tag">PC assembly and repair</span><span class="tag">Troubleshooting</span><span class="tag">User support</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="education">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">05 / Education &amp; certifications</p>
+            <h2>Learning and credentials.</h2>
+          </div>
+          <p class="section-note">University studies and professional training.</p>
+        </div>
+        <div class="stack-groups education-list">
+          <article class="stack-group education-item">
+            <h3>Computer Engineering</h3>
+            <div class="project-meta education-meta"><span>UNAJ</span><span>In progress</span></div>
+            <!-- TODO: Add a real program or certificate URL if available. -->
+            <a class="social-link" href="#">Certificate</a>
+          </article>
+          <article class="stack-group education-item">
+            <h3>PC Assembly and Repair</h3>
+            <div class="project-meta education-meta"><span>IAC Quilmes</span><time datetime="2025-11">Nov 2025</time></div>
+            <!-- TODO: Replace the placeholder with the real certificate URL. -->
+            <a class="social-link" href="#">Certificate</a>
+          </article>
+          <article class="stack-group education-item">
+            <h3>AI Prompting</h3>
+            <div class="project-meta education-meta"><span>YPF</span><time datetime="2026-09">Sep 2026</time></div>
+            <!-- TODO: Replace the placeholder with the real certificate URL. -->
+            <a class="social-link" href="#">Certificate</a>
+          </article>
+          <article class="stack-group education-item">
+            <h3>Cybersecurity</h3>
+            <div class="project-meta education-meta"><span>YPF</span><time datetime="2026-10">Oct 2026</time></div>
+            <!-- TODO: Replace the placeholder with the real certificate URL. -->
+            <a class="social-link" href="#">Certificate</a>
+          </article>
+        </div>
+      </section>
+
       <section class="section" id="languages">
         <div class="section-heading">
           <div>
-            <p class="section-label">04 / Communication</p>
+            <p class="section-label">06 / Communication</p>
             <h2>Languages.</h2>
           </div>
           <p class="section-note">Comfortable working across Spanish and English.</p>
@@ -148,7 +229,7 @@
 
       <section class="section contact" id="contact">
         <div>
-          <p class="section-label">05 / Contact</p>
+          <p class="section-label">07 / Contact</p>
           <h2>Let’s discuss your next project.</h2>
           <p class="contact-copy">For project inquiries or professional networking, connect with me through GitHub.</p>
         </div>

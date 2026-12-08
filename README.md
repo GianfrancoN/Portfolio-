@@ -4,9 +4,9 @@ A static personal portfolio built with HTML, CSS, and small vanilla JavaScript i
 
 ## About the content
 
-The portfolio presents Gianfranco's Computer Engineering studies at Universidad Nacional Arturo Jauretche (UNAJ), freelance full-stack development and technical support experience, social media business Impulsar Media, skills, projects, and language proficiency.
+The portfolio presents Gianfranco's Computer Engineering studies at Universidad Nacional Arturo Jauretche (UNAJ), freelance web development and technical support experience, social media business Impulsar Media, skills, projects, education, certifications, and language proficiency. Sections appear in this order: About Me, Selected Projects, Experience, Technical Skills, Education & Certifications, Languages, and Contact.
 
-The project descriptions come from the supplied profile. Specific repository URLs for Autoclicker, SubastaYa, and Tenis Ahora, as well as LinkedIn and email details, were not provided, so the page does not invent those links. The contact section links to the real GitHub profile.
+The project descriptions come from the supplied profile. Specific repository URLs for Autoclicker, SubastaYa, and Tenis Ahora, as well as LinkedIn, email, and certificate URLs, were not provided, so the page uses clearly marked placeholders instead of inventing those links. The header and contact section link to the real GitHub profile.
 
 The image `Sin título.png` appears centered in the hero at 280 px, inside its retro frame, with a subtle floating animation. Clicking or keyboard-activating the portrait cycles through short greetings and local sound effects, with a brief cooldown and a 20% chance of a surprise on each accepted click. Replace the image or update the `.portrait-image` `src` in `index.html` to use another picture.
 
@@ -22,7 +22,7 @@ The styles live in `style.css`, linked from the `<head>` of `index.html`. Number
 4. **Header**: embossed welcome title, with no monogram icon.
 5. **Navigation**: continuous segmented bar inspired by classic website headers.
 6. **Hero**: introduction, focus areas, calls to action, and portrait.
-7. **About and toolkit**: bio, technology groups, and languages.
+7. **Portfolio sections**: profile, experience, skills, education, and languages.
 8. **Projects**: project cards with distinct CSS-made preview panels.
 9. **Contact and footer**: GitHub links and page footer.
 10. **Responsive layout**: adjustments for tablets and phones.
