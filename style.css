@@ -468,8 +468,10 @@ h2 {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 8px 18px rgba(0, 0, 0, .34), 0 0 12px rgba(94, 221, 63, .12);
 }
 .experience-list { display: grid; gap: 12px; }
-.experience-item h3 { margin-bottom: 7px; }
-.experience-meta { justify-content: flex-start; flex-wrap: wrap; gap: 5px 16px; }
+.experience-item.stack-group h3 { margin-bottom: 6px; font-size: 16px; font-weight: 700; }
+.experience-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.experience-meta > span { color: var(--text); font-size: 14px; font-weight: 600; }
+.experience-meta time { color: var(--muted); font-size: 12px; }
 .experience-bullets {
   display: grid;
   gap: 5px;
@@ -480,6 +482,8 @@ h2 {
   line-height: 1.55;
 }
 .experience-bullets li::marker { color: var(--green-light); }
+.experience-tags { gap: 6px; margin-top: 12px; }
+.experience-tags .tag { padding: 5px 8px; font-size: 11px; }
 .education-item { display: flex; flex-direction: column; }
 .education-item .social-link { align-self: flex-start; margin-top: auto; padding-top: 14px; }
 .education-meta { justify-content: flex-start; flex-wrap: wrap; gap: 5px 12px; }
@@ -629,10 +633,79 @@ h2 {
 .social-link:hover { transform: translateX(2px); }
 
 /* 9. Contact and footer: calls to action and the window's closing section. */
-.contact { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 25px; }
-.contact h2 { max-width: 600px; font-size: 24px; }
-.contact-copy { max-width: 430px; margin: 14px 0 0; font-size: 14px; }
-.contact-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 13px; }
+.contact-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.contact-button {
+  width: 100%;
+  min-height: 70px;
+  justify-content: center;
+  gap: 13px;
+  padding: 9px 14px;
+  border-radius: 7px;
+  text-align: left;
+}
+.contact-button > span { position: relative; z-index: 1; }
+.contact-button > span:not(.contact-icon) {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .015em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .7);
+}
+.contact-icon {
+  position: relative;
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  place-items: center;
+  border: 1px solid rgba(239, 255, 227, .64);
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .12) 48%, rgba(32, 111, 34, .6)), rgba(88, 189, 50, .72);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, .65), 0 0 0 2px rgba(255, 255, 255, .12), 0 0 10px rgba(115, 245, 90, .36);
+}
+.contact-icon::after {
+  position: absolute;
+  top: 4px;
+  left: 9px;
+  width: 24px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .6), transparent);
+  content: "";
+  pointer-events: none;
+}
+.contact-icon svg { width: 26px; height: 26px; fill: none; stroke: #f5fff0; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+.contact-button-copy { display: flex; flex-direction: column; gap: 1px; }
+.contact-button-copy small { font-size: 8px; font-weight: 500; line-height: 1.1; opacity: .92; }
+.button.secondary.contact-button--linkedin {
+  border-color: rgba(144, 231, 255, .8);
+  background: linear-gradient(180deg, #67dff1 0%, #168eaf 46%, #07516e 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .68), inset 0 -2px 3px rgba(0, 0, 0, .4), 0 2px 7px rgba(0, 76, 105, .58);
+}
+.contact-button--linkedin .contact-icon {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .75), rgba(255, 255, 255, .14) 48%, rgba(0, 66, 94, .72)), #1598bd;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, .65), 0 0 9px rgba(73, 218, 255, .42);
+}
+.button.secondary.contact-button--linkedin:hover { border-color: #b7f4ff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), 0 0 13px rgba(58, 211, 245, .5), 0 4px 8px var(--shadow); }
+.button.secondary.contact-button--github {
+  border-color: rgba(205, 231, 220, .78);
+  background: linear-gradient(180deg, #a5c5b9 0%, #526d66 46%, #263b36 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .68), inset 0 -2px 3px rgba(0, 0, 0, .4), 0 2px 7px rgba(20, 54, 46, .58);
+}
+.contact-button--github .contact-icon {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .76), rgba(255, 255, 255, .14) 48%, rgba(14, 43, 36, .72)), #52756a;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, .65), 0 0 9px rgba(126, 212, 184, .36);
+}
+.button.secondary.contact-button--github:hover { border-color: #d7fff1; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), 0 0 13px rgba(111, 210, 178, .4), 0 4px 8px var(--shadow); }
+.button.secondary.contact-button--cv {
+  border-color: rgba(255, 215, 144, .82);
+  background: linear-gradient(180deg, #ffc66a 0%, #d27b22 46%, #78400d 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -2px 3px rgba(0, 0, 0, .4), 0 2px 7px rgba(105, 56, 9, .56);
+}
+.contact-button--cv .contact-icon {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .8), rgba(255, 255, 255, .14) 48%, rgba(93, 46, 3, .72)), #bc6e19;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, .65), 0 0 9px rgba(255, 184, 82, .42);
+}
+.button.secondary.contact-button--cv:hover { border-color: #ffe4b9; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .78), 0 0 13px rgba(245, 168, 64, .48), 0 4px 8px var(--shadow); }
 .window-footer {
   display: flex;
   min-height: 64px;
@@ -659,10 +732,10 @@ h2 {
   .section-note { max-width: none; }
   .about-grid { grid-template-columns: 1fr; gap: 20px; }
   .stack-groups { grid-template-columns: 1fr 1fr; }
+  .contact-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-grid { grid-template-columns: 1fr 1fr; }
   .project-card:last-child { grid-column: 1 / -1; }
-  .contact { grid-template-columns: 1fr; align-items: start; }
-  .contact-actions { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .contact-actions { gap: 9px; }
 }
 @media (max-width: 480px) {
   body { background-attachment: scroll; }
@@ -685,6 +758,8 @@ h2 {
   .stack-groups { grid-template-columns: 1fr; }
   .section-heading > div { align-items: flex-start; flex-direction: column; gap: 3px; }
   .section-heading h2 { font-size: 16px; }
+  .contact-actions { grid-template-columns: 1fr; }
+  .contact-button { justify-content: flex-start; }
   .window-footer { align-items: flex-start; flex-direction: column; justify-content: center; padding: 15px 0; }
 }
 @media (max-width: 360px) {

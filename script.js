@@ -1,20 +1,3 @@
-const uiClickSound = new Audio(new URL("click.mp3", document.baseURI).href);
-uiClickSound.preload = "auto";
-
-document.addEventListener("click", (event) => {
-  const clickedElement = event.target;
-  const interactiveElement = clickedElement instanceof Element
-    && clickedElement.closest("a, button");
-
-  if (!interactiveElement || interactiveElement.closest(".portrait-trigger")) return;
-
-  uiClickSound.pause();
-  uiClickSound.currentTime = 0;
-  uiClickSound.play().catch((error) => {
-    console.error("Unable to play the interface click sound.", error);
-  });
-});
-
 const portraitTrigger = document.querySelector(".portrait-trigger");
 const portraitGreeting = document.querySelector(".portrait-greeting");
 
