@@ -1,6 +1,18 @@
 const portraitTrigger = document.querySelector(".portrait-trigger");
 const portraitGreeting = document.querySelector(".portrait-greeting");
 
+document.querySelectorAll(".project-image").forEach((image) => {
+  const showPlaceholder = () => {
+    image.hidden = true;
+    console.warn(`Project image not found; showing the CSS placeholder: ${image.getAttribute("src")}`);
+  };
+
+  image.addEventListener("error", showPlaceholder, { once: true });
+  if (image.complete && image.naturalWidth === 0) {
+    showPlaceholder();
+  }
+});
+
 if (portraitTrigger && portraitGreeting) {
   const voiceSound = new Audio(new URL("hi.MP3", document.baseURI).href);
   const barkSound = new Audio(new URL("woof.MP3", document.baseURI).href);
@@ -106,4 +118,73 @@ if (emailCopyButton && emailCopyStatus) {
       emailCopyStatus.hidden = true;
     }, 1800);
   });
+}
+
+let pendingArrivalSection = null;
+let scrollEndTimeout;
+let arrivalAnimationTimeout;
+let highlightedSectionHeading = null;
+
+const revealSectionArrival = () => {
+  if (!pendingArrivalSection) return;
+
+  const section = pendingArrivalSection;
+  const heading = section.querySelector(".section-heading");
+  if (!heading) return;
+  const headingBounds = heading.getBoundingClientRect();
+  if (headingBounds.bottom <= 0 || headingBounds.top >= window.innerHeight) return;
+
+  pendingArrivalSection = null;
+  window.clearTimeout(scrollEndTimeout);
+
+  if (highlightedSectionHeading) {
+    highlightedSectionHeading.classList.remove("section-arrival");
+  }
+  window.clearTimeout(arrivalAnimationTimeout);
+  heading.classList.remove("section-arrival");
+  void heading.offsetWidth;
+  heading.classList.add("section-arrival");
+  highlightedSectionHeading = heading;
+
+  arrivalAnimationTimeout = window.setTimeout(() => {
+    heading.classList.remove("section-arrival");
+    if (highlightedSectionHeading === heading) {
+      highlightedSectionHeading = null;
+    }
+  }, 1400);
+};
+
+const queueSectionArrival = (section) => {
+  pendingArrivalSection = section;
+  window.clearTimeout(scrollEndTimeout);
+
+  const heading = section.querySelector(".section-heading");
+  const headingBounds = heading?.getBoundingClientRect();
+  if (headingBounds && headingBounds.bottom > 0 && headingBounds.top < window.innerHeight) {
+    revealSectionArrival();
+  }
+};
+
+document.addEventListener("click", (event) => {
+  const link = event.target instanceof Element
+    ? event.target.closest('a[href^="#"]')
+    : null;
+  if (!link) return;
+
+  const targetId = link.getAttribute("href").slice(1);
+  const section = document.getElementById(targetId);
+  if (section?.matches(".section")) {
+    queueSectionArrival(section);
+  }
+});
+
+if ("onscrollend" in document) {
+  document.addEventListener("scrollend", revealSectionArrival);
+} else {
+  window.addEventListener("scroll", () => {
+    if (!pendingArrivalSection) return;
+
+    window.clearTimeout(scrollEndTimeout);
+    scrollEndTimeout = window.setTimeout(revealSectionArrival, 250);
+  }, { passive: true });
 }

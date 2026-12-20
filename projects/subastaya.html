@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10120f">
+  <meta name="description" content="SubastaYa, a real-time auction platform with live bidding, virtual wallet and escrow.">
+  <title>SubastaYa — Gianfranco’s Portfolio</title>
+  <link rel="stylesheet" href="../style.css?v=45">
+</head>
+<body>
+  <div class="portfolio-window">
+    <header class="window-header">
+      <a class="brand" href="../index.html#home" aria-label="Back to Gianfranco's portfolio">
+        <span class="brand-copy"><span>Gianfranco’s</span><strong>Portfolio</strong></span>
+      </a>
+      <span class="window-status">Project details · UNAJ</span>
+    </header>
+
+    <nav class="nav" aria-label="Project navigation">
+      <a href="../index.html#projects">← Back to portfolio</a>
+      <a href="#overview">Overview</a>
+      <a href="#gallery">Screenshots</a>
+    </nav>
+
+    <p class="eyebrow">TEAM PROJECT · SOFTWARE PROJECT COURSE</p>
+
+    <main>
+      <section class="hero project-detail-hero">
+        <div class="hero-copy-wrap">
+          <h1><em>SubastaYa.</em></h1>
+          <p class="hero-copy">Real-time auction platform with a virtual wallet and escrow.</p>
+          <div class="project-detail-actions hero-actions">
+            <!-- TODO: Replace # with the SubastaYa source code URL. -->
+            <a class="button secondary" href="#">Source code</a>
+            <!-- TODO: Replace # with a verified SubastaYa demo URL. -->
+            <a class="button" href="#">Live demo</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="overview">
+        <div class="section-heading">
+          <div><p class="section-label">01 / Overview</p><h2>Built for live auctions.</h2></div>
+        </div>
+        <div class="project-detail-copy">
+          <p>SubastaYa lets users create auctions, place bids and follow them live. It was the final project of the Software Project course at UNAJ, built by a team of two.</p>
+        </div>
+      </section>
+
+      <section class="section" id="my-role">
+        <div class="section-heading">
+          <div><p class="section-label">02 / My role</p><h2>Front end and data model.</h2></div>
+        </div>
+        <div class="project-detail-copy">
+          <p>I built the front end: five pages (login, auction catalog with filters, live auction room, wallet, and my activity) in plain HTML, CSS and JavaScript, including the live updates and countdown. I also worked on the database entities and the Socket.io setup.</p>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="section-heading">
+          <div><p class="section-label">03 / Key features</p><h2>Live bidding with safeguards.</h2></div>
+        </div>
+        <ul class="project-detail-list">
+          <li>Live bidding: every bid updates all participants instantly (Socket.io rooms).</li>
+          <li>Virtual wallet with escrow: the leading bidder's money is held and released automatically when someone outbids them.</li>
+          <li>Anti-sniping: a valid bid in the last 60 seconds extends the auction by 2 minutes.</li>
+          <li>Concurrency control: optimistic locking with a version field, so when two bids arrive at the same time, one is accepted and the other is rejected.</li>
+          <li>Automatic auction lifecycle (upcoming, active, finalized or deserted) and an audit log of critical operations.</li>
+        </ul>
+      </section>
+
+      <section class="section" id="tech">
+        <div class="section-heading">
+          <div><p class="section-label">04 / Tech</p><h2>Tools behind the platform.</h2></div>
+        </div>
+        <div class="project-detail-copy">
+          <p><strong>Front end:</strong> HTML, CSS, JavaScript.</p>
+          <p><strong>Back end:</strong> Node.js, Express, TypeORM, MySQL, Socket.io, JWT.</p>
+        </div>
+      </section>
+
+      <section class="section" id="takeaways">
+        <div class="section-heading">
+          <div><p class="section-label">05 / What I took from it</p><h2>Teamwork, real time and concurrency.</h2></div>
+        </div>
+        <div class="project-detail-copy">
+          <p>Working in a team with Git branches and pull requests, building a real-time interface, and how a backend protects money and concurrent requests.</p>
+        </div>
+      </section>
+
+      <section class="section" id="gallery">
+        <div class="section-heading">
+          <div><p class="section-label">06 / Screenshots</p><h2>Inside SubastaYa.</h2></div>
+        </div>
+        <div class="detail-gallery">
+          <figure class="detail-shot">
+            <!-- TODO: Add img/subastaya-sala.webp (live room with countdown and bids). -->
+            <div class="detail-shot-placeholder">LIVE AUCTION ROOM</div>
+            <figcaption>TODO: Add the live auction room screenshot.</figcaption>
+          </figure>
+          <figure class="detail-shot">
+            <!-- TODO: Add img/subastaya-catalogo.webp. -->
+            <div class="detail-shot-placeholder">AUCTION CATALOG</div>
+            <figcaption>TODO: Add the auction catalog screenshot.</figcaption>
+          </figure>
+          <figure class="detail-shot">
+            <!-- TODO: Add img/subastaya-billetera.webp. -->
+            <div class="detail-shot-placeholder">VIRTUAL WALLET</div>
+            <figcaption>TODO: Add the wallet screenshot.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="project-detail-actions">
+          <a class="button secondary" href="../index.html#projects">← Back to portfolio</a>
+          <!-- TODO: Replace # with the SubastaYa source code URL. -->
+          <a class="button secondary" href="#">Source code</a>
+          <!-- TODO: Replace # with a verified SubastaYa demo URL. -->
+          <a class="button" href="#">Live demo</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="window-footer">
+      <span>© 2026 Gianfranco. Made with care.</span>
+      <a class="social-link" href="../index.html#projects">Back to projects ↑</a>
+    </footer>
+  </div>
+</body>
+</html>
